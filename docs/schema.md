@@ -6,9 +6,9 @@ This normalized 5-table relational schema enforces data integrity at the databas
 
 ```mermaid
 erDiagram
-    ACCOUNTS ||--o{ TRANSACTIONS : "used_for"
-    CATEGORIES ||--o{ TRANSACTIONS : "classifies"
-    PIPELINE_AUDIT_LOG ||--o{ REJECTED_TRANSACTIONS : "logs_errors_for"
+    ACCOUNTS ||--o{ TRANSACTIONS : used_for
+    CATEGORIES ||--o{ TRANSACTIONS : classifies
+    PIPELINE_AUDIT_LOG ||--o{ REJECTED_TRANSACTIONS : logs_errors_for
 
     ACCOUNTS {
         int account_id PK
