@@ -4,6 +4,7 @@ import json
 import sqlite3
 from datetime import datetime
 from db import get_connection, init_db, get_or_create_account, get_or_create_category
+from cleaner import clean_merchant_name
 
 def parse_date(raw_date):
     """Tries both DD/MM/YYYY HH:MM:SS and DD/MM/YYYY formats, returning YYYY-MM-DD."""
@@ -48,6 +49,7 @@ def run_pipeline(csv_path="data/daily_transactions.csv"):
                 amount = float(row["Amount"])
                 tx_type = row["Income/Expense"].strip()
                 raw_note = (row["Note"] or "").strip() or (row["Subcategory"] or "").strip() or "General Expense"
+                clean_merchant = clean_merchant_name(raw_note, fallback_subcategory=row.get("Subcategory"))
                 currency = (row.get("Currency") or "INR").strip()
                 
 
@@ -62,7 +64,7 @@ def run_pipeline(csv_path="data/daily_transactions.csv"):
                     """INSERT INTO transactions 
                        (tx_hash, tx_date, account_id, category_id, clean_merchant, raw_note, amount, tx_type, currency)
                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                    (tx_hash, tx_date, account_id, category_id, raw_note, raw_note, amount, tx_type, currency)
+                    (tx_hash, tx_date, account_id, category_id, clean_merchant, raw_note, amount, tx_type, currency)
                 )
                 rows_inserted += 1
                 if tx_type == "Income":
