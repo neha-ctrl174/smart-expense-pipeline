@@ -1,0 +1,8 @@
+Date,Mode,Category,Subcategory,Note,Amount,Income/Expense,Currency
+25/12/2026 13:15:00,Saving Bank account 1,Food,Lunch,UPI/43829104821/SWIGGY BANGALORE/swiggypay@okicici,240,Expense,INR
+25/12/2026 18:40:00,Saving Bank account 1,Food,Snacks,UPI-49201847291-MANIPAL FOOD COURT-PAYTM,85,Expense,INR
+26/12/2026,Cash,Transportation,Auto,Campus gate to Udupi bus stand,50,Expense,INR
+26/12/2026,Saving Bank account 1,Education,Printout,UPI/50192837465/XEROX SHOP CAMPUS/q982341@ybl,35,Expense,INR
+25/12/2026 13:15:00,Saving Bank account 1,Food,Lunch,UPI/43829104821/SWIGGY BANGALORE/swiggypay@okicici,240,Expense,INR
+32/13/2026,Cash,Food,Dinner,Broken date test row,120,Expense,INR
+27/12/2026,Credit Card,Shopping,Books,Negative amount test row,-450,Expense,INR
